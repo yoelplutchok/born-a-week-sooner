@@ -247,8 +247,18 @@ def spread(items, gap):
 def line_panel(o, rect, P, fs):
     x0, y0, x1, y1 = rect
     L, R = x0 + P.get("left", 3.6) * fs, x1 - P.get("right", 1.0) * fs
-    Tp, B = y0 + fs * 2.6, y1 - fs * 2.1
+    Tp, B = y0 + fs * 2.6, y1 - fs * (3.7 if P.get("xlabel") else 2.1)
     T(o, x0, y0 + fs * 1.05, P["title"], fs * 1.1, INK, 700)
+    if P.get("legend"):
+        lx, ly = x0, y0 + fs * 2.75
+        for col_, name in P["legend"]:
+            w_ = fs * 2.3 + width(name, fs * 0.97) + fs * 1.6
+            if lx + w_ > x1 and lx > x0:
+                lx, ly = x0, ly + fs * 1.5
+            o.append(f'<line x1="{lx:.1f}" y1="{ly - fs*0.33:.1f}" x2="{lx + fs*1.6:.1f}" y2="{ly - fs*0.33:.1f}" stroke="{col_}" stroke-width="{fs*0.2:.2f}" stroke-linecap="round"/>')
+            T(o, lx + fs * 2.1, ly, name, fs * 0.97, SOFT, 400)
+            lx += w_
+        Tp = ly + fs * 1.6
     X = lambda yr: L + (yr - P["xmin"]) / (P["xmax"] - P["xmin"]) * (R - L)
     Y = lambda v: B - (v - P["ymin"]) / (P["ymax"] - P["ymin"]) * (B - Tp)
     for t in P["yticks"]:
@@ -258,6 +268,11 @@ def line_panel(o, rect, P, fs):
     for t in P["xticks"]:
         T(o, X(t), B + fs * 1.55, t, fs, DIM, 400, anchor="middle")
         o.append(f'<line x1="{X(t):.1f}" y1="{B:.1f}" x2="{X(t):.1f}" y2="{B + fs*0.35:.1f}" stroke="{RULE}" stroke-width="1"/>')
+    if P.get("xlabel"):
+        T(o, (L + R) / 2, B + fs * 3.2, P["xlabel"], fs, DIM, 400, anchor="middle")
+    for (v, label) in P.get("refs", []):
+        o.append(f'<line x1="{L:.1f}" y1="{Y(v):.1f}" x2="{R:.1f}" y2="{Y(v):.1f}" stroke="{INK}" stroke-width="1" stroke-dasharray="4 4"/>')
+        T(o, L + fs * 0.4, Y(v) - fs * 0.5, label, fs * 0.95, SOFT, 400)
     for (a, b, lines) in P.get("gaps", []):
         o.append(f'<rect x="{X(a):.1f}" y="{Tp:.1f}" width="{X(b) - X(a):.1f}" height="{B - Tp:.1f}" fill="{GRID}" opacity=".55"/>')
         for j, ln in enumerate(lines):
@@ -272,7 +287,11 @@ def line_panel(o, rect, P, fs):
                 continue
             d += ("M" if prev is None or yr - prev > 1 else "L") + f"{X(yr):.1f},{Y(v):.1f} "
             prev = yr
-        o.append(f'<path d="{d}" fill="none" stroke="{s["color"]}" stroke-width="{fs*0.19:.2f}" stroke-linejoin="round" stroke-linecap="round"/>')
+        o.append(f'<path d="{d}" fill="none" stroke="{s["color"]}" stroke-width="{fs*s.get("w", 0.19):.2f}" stroke-linejoin="round" stroke-linecap="round"/>')
+        if s.get("dots"):
+            for yr, v in zip(s["years"], s["vals"]):
+                if v is not None:
+                    o.append(f'<circle cx="{X(yr):.1f}" cy="{Y(v):.1f}" r="{fs*0.24:.2f}" fill="{BG}" stroke="{s["color"]}" stroke-width="{fs*0.13:.2f}"/>')
         if s.get("label"):
             ends.append((Y(s["vals"][-1]), s))
     if ends:
@@ -452,7 +471,9 @@ def frame(fmt, S):
 
 def poster(S, fmt, reveal=None):
     o, rect, fs = frame(fmt, S)
-    if "pct" in S:
+    if "draw" in S:
+        S["draw"](o, rect, fs * 1.04)
+    elif "pct" in S:
         ridge_chart(o, rect, S, fs, reveal=reveal)
     else:
         line_chart(o, rect, S, fs * 1.08)
@@ -463,7 +484,9 @@ def figure(S, W, H, fs, cls, callouts=True):
     """Chart alone, for the web page (no title, no legend, transparent background)."""
     o = [f'<svg class="{cls}" viewBox="0 0 {W} {H}" role="img" aria-label="{escape(S.get("title", "Chart"))}">']
     rect = (2, 2, W - 2, H - 2)
-    if "pct" in S:
+    if "draw" in S:
+        S["draw"](o, rect, fs)
+    elif "pct" in S:
         ridge_chart(o, rect, S, fs, callouts=callouts, legend=False, thin=3)
     elif "weeks" in S:
         bars_chart(o, rect, S, fs)

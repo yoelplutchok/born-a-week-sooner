@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Born a week sooner</title>
-<meta name="description" content="For decades, the most common week to be born in the United States was week 40 of pregnancy. Since 1995 it has been week 39. Five charts from 57 years of U.S. birth certificates.">
+<meta name="description" content="For decades, the most common week to be born in the United States was week 40 of pregnancy. Since 1995 it has been week 39. Ten charts from 57 years of U.S. birth certificates.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Born a week sooner">
 <meta property="og:description" content="For decades, the most common week to be born in the United States was week 40 of pregnancy. Since 1995 it has been week 39.">
@@ -91,6 +91,25 @@ figcaption{font:13.5px/1.5 var(--sans);color:var(--dim);margin-top:12px;max-widt
     <!--FIG_BARS-->
   </figure>
 
+  <h2>The days babies are not born</h2>
+  <p>From 1969 to 1988 the public files give the exact day of every birth, about {{c.n}} million births in all. Comparing each day with the same weekday in the weeks around it shows which days are avoided.</p>
+  <p>Christmas Day has {{c.xmas}} fewer births than a normal day. New Year's Day has {{c.ny}} fewer, Christmas Eve {{c.eve}} and the Fourth of July {{c.july4}}. Holidays that move are just as empty. Births are {{c.thanks}} below normal on Thanksgiving, {{c.labor}} on Labor Day and {{c.memorial}} on Memorial Day.</p>
+  <figure>
+    <p class="ftitle">Births on each day of the year, compared with a normal day</p>
+    <!--FIG_CAL-->
+    <figcaption>Numbers are percent above or below a normal day, shown where the gap is 4% or more. Thanksgiving, Labor Day and Memorial Day fall on different dates each year, so they are spread over several squares.</figcaption>
+  </figure>
+  <p>The missing births show up nearby. The last days of December run up to {{c.hi}} above normal. Late September, about nine months after the winter holidays, runs 4 to 5% above the weeks around it.</p>
+  <p>Smaller days show too. Valentine's Day has {{c.val14}} more births than normal and Halloween {{c.hall}} fewer. Friday the 13th has about {{c.f13}} fewer than other Fridays.</p>
+  <p>Weekends emptied over the same years. In 1969 a Sunday had {{c.sun69}} of an average day's births. By 1988 it had {{c.sun88}}.</p>
+
+  <h2>Boys come early</h2>
+  <p>About {{y.all}} boys are born for every 100 girls. The mix depends on when the baby arrives. Among babies born before 37 weeks there are {{y.pre}} boys for every 100 girls. The gap closes at full term, with {{y.w39}} at week 39 and {{y.w40}} at week 40, when girls slightly outnumber boys.</p>
+  <figure>
+    <!--FIG_BOYS-->
+    <figcaption>The pattern is the same whichever way the weeks are counted, up to week 40.</figcaption>
+  </figure>
+
   <h2>Motherhood after 30</h2>
   <p>The same certificates record the mother's age. In 1975, {{a.u25_1975}} of babies had a mother under 25. In 2024, {{a.a30_2024}} had a mother of 30 or older.</p>
   <p>Births to teenagers peaked in {{a.teen_pky}} at {{a.teen_pk}} of all births. They are now {{a.teen_2024}}. The average first-time mother was {{a.first_1970}} years old in 1970 and {{a.first_2024}} in 2024.</p>
@@ -101,11 +120,27 @@ figcaption{font:13.5px/1.5 var(--sans);color:var(--dim);margin-top:12px;max-widt
     <figcaption>1968 is at the top and 2024 is at the bottom. The diagonal ridge in the early years is the baby boom: women born in the 1946–47 surge in births, one year older on each line.</figcaption>
   </figure>
 
+  <h2>Parents are older, and closer in age</h2>
+  <p>In 1975 the most common pairing on a birth certificate was a mother of {{p.top0m}} and a father of {{p.top0f}}. In 2024 it was a mother of {{p.top1m}} and a father of {{p.top1f}}.</p>
+  <p>Fathers were on average {{p.gap0}} years older than mothers in 1975 and {{p.gap1}} in 2024. The mother was the older parent in {{p.older0}} of births in 1975 and {{p.older1}} in 2024.</p>
+  <figure>
+    <p class="ftitle">Births by age of the mother and age of the father</p>
+    <!--FIG_PARENTS-->
+    <figcaption>Darker squares had more births. The white outline marks the most common pair. The sharp edges in the 1975 picture are the baby boom: parents born from 1946 on far outnumber those a year or two older.</figcaption>
+  </figure>
+
   <h2>Twins nearly doubled. Triplets soared, then fell.</h2>
   <p>In 1971, {{t.t0}} of every 1,000 babies were twins. The rate climbed for four decades and peaked at {{t.tp}} in {{t.tpy}}. It was {{t.t1}} in 2024.</p>
   <p>Triplets and larger sets rose faster, from {{t.r0}} per 100,000 births in 1971 to {{t.rp}} in {{t.rpy}}. They have fallen {{t.drop}} since. NCHS attributes about a third of the rise in twins to older mothers, who have twins more often, and most of the rest to fertility treatment. It links the fall in triplets to guidance that reduced the number of embryos transferred during fertility treatment.</p>
   <figure>
     <!--FIG_TWINS-->
+  </figure>
+
+  <h2>For mothers of 45 and older, one baby in five was a twin</h2>
+  <p>Twins have always been a little more common for older mothers. For mothers of 45 and older, about {{ta.e80}} of every 1,000 babies were twins in the 1980s. In {{ta.pky}} it was {{ta.pk}}, more than one baby in five. In 2024 it was {{ta.now}}.</p>
+  <p>These are few births, about {{ta.n45_0}} babies in 1980 and {{ta.n45_1}} in 2024. For mothers of 40 to 44 the rate peaked at {{ta.e40}} in {{ta.e40y}}. The timing matches the spread of fertility treatment, which NCHS names as the main cause of the rise in twins.</p>
+  <figure>
+    <!--FIG_TWAGE-->
   </figure>
 
   <h2>Newborns weigh four ounces less than in the 1980s</h2>
@@ -122,11 +157,21 @@ figcaption{font:13.5px/1.5 var(--sans);color:var(--dim);margin-top:12px;max-widt
     <!--FIG_SURV-->
   </figure>
 
+  <h2>The edge of survival moved</h2>
+  <p>The last chart splits the same babies by week of pregnancy as well as weight. In {{g.then}}, a baby born at 24 weeks weighing 500 to 749 grams had a {{g.a24}} chance of reaching a first birthday. In {{g.now}} the chance was {{g.b24}}.</p>
+  <p>At 26 weeks and 750 to 999 grams, survival went from {{g.a26}} to {{g.b26}}. At 28 weeks and 1,000 to 1,249 grams, it went from {{g.a28}} to {{g.b28}}.</p>
+  <figure>
+    <p class="ftitle">Percent of babies alive on their first birthday, by week of pregnancy and weight at birth</p>
+    <!--FIG_SGRID-->
+    <figcaption>Each row is a 250-gram band of weight at birth. Only common pairings of weight and week are shown.</figcaption>
+  </figure>
+
   <h2>About the data</h2>
   <div class="notes">
     <p>Every number here comes from U.S. birth certificates. The National Center for Health Statistics (NCHS) releases them as one file per year, and the file format has changed many times. I combined 57 years of files into one dataset with the same columns throughout, checked it against the totals NCHS publishes, and released it as the U.S. Harmonized Vital Statistics Microdata.</p>
     <p>Weeks of pregnancy are counted from the last menstrual period, the only measure recorded in all 56 years. Since 2014 NCHS prefers the obstetric estimate, which is the clinician's best estimate. By that measure, {{w.oe}} of 2024 births fall in week 39 and {{w.oe_late}} at week 41 or later, against {{w.w39_2024}} and {{w.late_2024}} by the older measure. Before 1981 about a third of birth records have no length of pregnancy (41% in 1969, 21% in 1980), and the first chart shows shares among the records that do.</p>
-    <p>Before 1985 the public files hold a 50% sample of births for some or all states. Those years are weighted to the births they stand for. The survival chart follows babies born alive to U.S. residents. No matched files exist for 1992 to 1994.</p>
+    <p>Before 1985 the public files hold a 50% sample of births for some or all states. Those years are weighted to the births they stand for. The survival charts follow babies born alive to U.S. residents. No matched files exist for 1992 to 1994.</p>
+    <p>The calendar uses 1969 to 1988 because those are the only years with the exact day of birth in the public files. A normal day means the middle value of the same weekday in the four weeks before and after. With 20 years of data, a gap of 1 or 2% on a single day can be chance. The survival grid counts weeks from the last menstrual period in both periods and leaves out rare pairings of weight and week, many of which are recording errors.</p>
     <p>The charts show what happened, not why. The explanations given for the week 39 shift, the rise in twins and the fall in triplets come from NCHS Data Briefs 80, 155 and 512, and from Clark and colleagues in the American Journal of Obstetrics and Gynecology, 2010.</p>
   </div>
   <div class="data">

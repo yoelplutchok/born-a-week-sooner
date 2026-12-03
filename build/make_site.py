@@ -3,6 +3,7 @@
 import json, os
 import numpy as np
 import charts as C
+import charts2 as C2
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 Wk, Ag, Tw, Wt = C.weeks_spec(), C.age_spec(), C.twins_spec(), C.weight_spec()
@@ -27,9 +28,16 @@ figs = dict(
     FIG_TWINS=C.figure(Tw, 940, 640, 15, "fig-d") + C.figure(Tw, 440, 600, 13.5, "fig-m"),
     FIG_WEIGHT=C.figure(Wt, 940, 440, 15, "fig-d") + C.figure(Wt, 440, 380, 13.5, "fig-m"),
     FIG_SURV=C.figure(Sv, 940, 520, 15, "fig-d") + C.figure(SvM, 440, 460, 13.5, "fig-m"))
+X = {k: f() for k, f in C2.SPECS2.items()}
+figs.update(
+    FIG_CAL=C.figure(X["calendar"], 940, 560, 15, "fig-d") + C.figure(X["calendar"], 440, 730, 13.5, "fig-m"),
+    FIG_BOYS=C.figure(X["boys"], 940, 500, 15, "fig-d") + C.figure(X["boys"], 440, 440, 13.5, "fig-m"),
+    FIG_PARENTS=C.figure(X["parents"], 940, 700, 15, "fig-d") + C.figure(X["parents"], 440, 440, 12.5, "fig-m"),
+    FIG_TWAGE=C.figure(X["twins_age"], 940, 540, 15, "fig-d") + C.figure(X["twins_age"], 440, 460, 13.5, "fig-m"),
+    FIG_SGRID=C.figure(X["survgrid"], 940, 900, 15, "fig-d") + C.figure(X["survgrid"], 440, 700, 13, "fig-m"))
 
 facts = {}
-for pre, S in (("w", Wk), ("a", Ag), ("t", Tw), ("b", Wt), ("s", Sv)):
+for pre, S in (("w", Wk), ("a", Ag), ("t", Tw), ("b", Wt), ("s", Sv), ("c", X["calendar"]), ("y", X["boys"]), ("p", X["parents"]), ("ta", X["twins_age"]), ("g", X["survgrid"])):
     for k, v in S["facts"].items():
         facts[f"{pre}.{k}"] = v if isinstance(v, str) else (f"{v:.1f}" if isinstance(v, float) else str(v))
 facts.update({"w.n": str(round(C.WD["N"] / 1e6)), "w.oe": f"{C.WD['oe2024_39']:.0f}%", "a.cross": str(Ag["cross"]), "a.teen_pky": str(Ag["teen_pk"]),
