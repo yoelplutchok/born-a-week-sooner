@@ -1,6 +1,6 @@
-# Born a week sooner
+# U.S. Harmonized Vital Statistics Microdata: what the data shows
 
-Ten charts from 57 years of U.S. birth certificates.
+A page that presents the dataset, ten charts made from it, and more questions it can answer.
 
 Live page: https://yoelplutchok.github.io/born-a-week-sooner/
 

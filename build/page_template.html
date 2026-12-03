@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Born a week sooner</title>
-<meta name="description" content="For decades, the most common week to be born in the United States was week 40 of pregnancy. Since 1995 it has been week 39. Ten charts from 57 years of U.S. birth certificates.">
+<title>U.S. Harmonized Vital Statistics Microdata</title>
+<meta name="description" content="Every public U.S. birth file from 1968 to 2024, combined into one dataset with the same columns in every year. What is in it, ten things it shows, and more it could answer.">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Born a week sooner">
-<meta property="og:description" content="For decades, the most common week to be born in the United States was week 40 of pregnancy. Since 1995 it has been week 39.">
+<meta property="og:title" content="U.S. Harmonized Vital Statistics Microdata">
+<meta property="og:description" content="57 years of U.S. birth certificates in one dataset. For example: the most common week to be born moved from week 40 to week 39.">
 <meta property="og:url" content="https://yoelplutchok.github.io/born-a-week-sooner/">
 <meta property="og:image" content="https://yoelplutchok.github.io/born-a-week-sooner/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Born a week sooner">
-<meta name="twitter:description" content="For decades, the most common week to be born in the United States was week 40 of pregnancy. Since 1995 it has been week 39.">
+<meta name="twitter:title" content="U.S. Harmonized Vital Statistics Microdata">
+<meta name="twitter:description" content="57 years of U.S. birth certificates in one dataset. For example: the most common week to be born moved from week 40 to week 39.">
 <meta name="twitter:image" content="https://yoelplutchok.github.io/born-a-week-sooner/og.png">
 <meta name="theme-color" content="#f3f0e8">
 <style>
@@ -24,11 +24,24 @@
 html{background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.62 var(--serif);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 article{max-width:684px;margin:0 auto;padding:72px 22px 96px}
-h1{font:700 58px/1.04 var(--serif);letter-spacing:-.012em;margin:0 0 20px}
+h1{font:700 52px/1.06 var(--serif);letter-spacing:-.012em;margin:0 0 20px}
 .dek{font-size:23px;line-height:1.45;color:var(--soft);margin:0 0 26px}
 .byline{font:14px/1.4 var(--sans);color:var(--dim);border-top:1px solid var(--rule);padding-top:12px;margin:0 0 34px}
 p{margin:0 0 20px}
-h2{font:700 31px/1.16 var(--serif);letter-spacing:-.005em;margin:76px 0 16px;padding-top:30px;border-top:1px solid var(--rule)}
+h2{font:700 34px/1.14 var(--serif);letter-spacing:-.008em;margin:84px 0 18px;padding-top:28px;border-top:2px solid var(--ink)}
+h3{font:700 28px/1.18 var(--serif);letter-spacing:-.005em;margin:6px 0 10px}
+.num{font:700 13.5px/1.3 var(--sans);color:var(--dim);margin:64px 0 0;padding-top:24px;border-top:1px solid var(--rule)}
+h2 + .num{border-top:0;padding-top:0;margin-top:26px}
+.made{font:13.5px/1.5 var(--sans);color:var(--dim);margin:0 0 18px}
+code{font:13px/1.3 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--soft);background:#e8e3d6;padding:1px 5px;border-radius:2px}
+table{width:100%;border-collapse:collapse;font:15px/1.45 var(--sans);margin:26px 0 26px}
+th{font-weight:700;text-align:left;border-bottom:1px solid var(--ink);padding:0 14px 7px 0;white-space:nowrap}
+td{border-bottom:1px solid var(--rule);padding:10px 14px 10px 0;vertical-align:top;color:var(--soft)}
+td:first-child{color:var(--ink);font-weight:700}
+td.n,th.n{white-space:nowrap}
+ul.q{margin:0 0 22px;padding-left:22px}
+ul.q li{margin-bottom:7px}
+.sub{font:700 16px/1.4 var(--sans);margin:26px 0 8px}
 figure{margin:38px 0 40px;width:min(940px,100vw - 32px);position:relative;left:50%;transform:translateX(-50%)}
 figure svg{display:block;width:100%;height:auto}
 .ftitle{font:700 16px/1.35 var(--sans);margin:0 0 4px}
@@ -53,7 +66,10 @@ figcaption{font:13.5px/1.5 var(--sans);color:var(--dim);margin-top:12px;max-widt
   article{padding:40px 18px 64px}
   h1{font-size:40px}
   .dek{font-size:20px}
-  h2{font-size:26px;margin-top:56px}
+  h2{font-size:28px;margin-top:60px}
+  h3{font-size:24px}
+  table{font-size:14px}
+  th:nth-child(4),td:nth-child(4){display:none}
   figure{width:100%;left:0;transform:none}
   .fig-d{display:none}.fig-m{display:block}
 }
@@ -61,9 +77,34 @@ figcaption{font:13.5px/1.5 var(--sans);color:var(--dim);margin-top:12px;max-widt
 </head>
 <body>
 <article>
-  <h1>Born a week sooner</h1>
-  <p class="dek">For decades, the most common week to be born in the United States was week 40 of pregnancy. Since 1995 it has been week 39.</p>
+  <h1>U.S. Harmonized Vital Statistics Microdata</h1>
+  <p class="dek">Every public U.S. birth file from 1968 to 2024, combined into one dataset with the same columns in every year. This page describes it, shows ten things it reveals, and lists more it could answer.</p>
   <p class="byline">By Yoel Plutchok. December 2026.</p>
+
+  <p>Every birth in the United States is recorded on a birth certificate. The National Center for Health Statistics (NCHS) publishes the records as one public file per year.</p>
+  <p>The yearly files are hard to use together. Their layout has changed many times since 1968. Columns were renamed, recoded, added and dropped, and some early years hold only a sample of births. Comparing 1975 with 2024 means decoding each year separately.</p>
+  <p>I did that work once so nobody has to repeat it. The dataset has four files. In each one, a column means the same thing in every year.</p>
+  <table>
+    <tr><th>File</th><th class="n">Years</th><th class="n">Records</th><th>What it holds</th></tr>
+    <tr><td>Births</td><td class="n">1968–2024</td><td class="n">201 million</td><td>One row per birth: the parents' ages, the week of pregnancy, the baby's weight and sex, twins, how the baby was delivered, and about 80 columns in all</td></tr>
+    <tr><td>Births linked to infant deaths</td><td class="n">1983–2023</td><td class="n">149 million</td><td>The same columns, plus whether the baby died in the first year, at what age, and of what cause</td></tr>
+    <tr><td>Fetal deaths</td><td class="n">1982–2024</td><td class="n">2.4 million</td><td>Stillbirths, with the same kinds of columns</td></tr>
+    <tr><td>Twin and triplet sets</td><td class="n">1995–2000, 2016–2020</td><td class="n">1.7 million</td><td>Babies from the same pregnancy, matched to each other</td></tr>
+  </table>
+  <p>Each file is checked against the tables NCHS itself publishes. The births file reproduces all 249 of the published figures it was tested against. The code that builds the files from the NCHS downloads is public, so anyone can rerun it and get the same result.</p>
+  <p>The dataset is free to download and use. It opens in Python, R, SQL, Stata and SAS.</p>
+  <div class="data">
+    <p><a href="https://doi.org/10.5281/zenodo.20326150">The dataset on Zenodo</a><br>U.S. Harmonized Vital Statistics Microdata, free to download (CC BY 4.0)</p>
+    <p><a href="https://github.com/yoelplutchok/vital-statistics-harmonization">The dataset's code on GitHub</a><br>How the 57 yearly files were combined and checked</p>
+  </div>
+
+  <h2>Ten things the data shows</h2>
+  <p>Each chart below was made from the dataset alone. Under each title is the file and the columns it uses, so you can make it yourself.</p>
+
+  <p class="num">1 of 10</p>
+  <h3>Born a week sooner</h3>
+  <p class="made">From the births file. Columns: <code>data_year</code>, <code>gestational_age_weeks</code>. Weeks for 2014 to 2024 come from the yearly files.</p>
+  <p>For decades, the most common week to be born in the United States was week 40 of pregnancy. Since 1995 it has been week 39.</p>
 
   <p>A pregnancy is counted in weeks from the first day of the last menstrual period, and the due date falls at 40 weeks. I counted the week of birth in the public U.S. birth files from 1969 to 2024. They hold {{w.n}} million records with a length of pregnancy, which stand for about {{w.nrep}} million births.</p>
 
@@ -91,7 +132,9 @@ figcaption{font:13.5px/1.5 var(--sans);color:var(--dim);margin-top:12px;max-widt
     <!--FIG_BARS-->
   </figure>
 
-  <h2>The days babies are not born</h2>
+  <p class="num">2 of 10</p>
+  <h3>The days babies are not born</h3>
+  <p class="made">From the yearly births files for 1969 to 1988, the years with an exact date. Columns: month and day of birth.</p>
   <p>From 1969 to 1988 the public files give the exact day of every birth, about {{c.n}} million births in all. Comparing each day with the same weekday in the weeks around it shows which days are avoided.</p>
   <p>Christmas Day has {{c.xmas}} fewer births than a normal day. New Year's Day has {{c.ny}} fewer, Christmas Eve {{c.eve}} and the Fourth of July {{c.july4}}. Holidays that move are just as empty. Births are {{c.thanks}} below normal on Thanksgiving, {{c.labor}} on Labor Day and {{c.memorial}} on Memorial Day.</p>
   <figure>
@@ -103,14 +146,18 @@ figcaption{font:13.5px/1.5 var(--sans);color:var(--dim);margin-top:12px;max-widt
   <p>Smaller days show too. Valentine's Day has {{c.val14}} more births than normal and Halloween {{c.hall}} fewer. Friday the 13th has about {{c.f13}} fewer than other Fridays.</p>
   <p>Weekends emptied over the same years. In 1969 a Sunday had {{c.sun69}} of an average day's births. By 1988 it had {{c.sun88}}.</p>
 
-  <h2>Boys come early</h2>
+  <p class="num">3 of 10</p>
+  <h3>Boys come early</h3>
+  <p class="made">From the births file. Columns: <code>infant_sex</code>, <code>gestational_age_weeks</code>.</p>
   <p>About {{y.all}} boys are born for every 100 girls. The mix depends on when the baby arrives. Among babies born before 37 weeks there are {{y.pre}} boys for every 100 girls. The gap closes at full term, with {{y.w39}} at week 39 and {{y.w40}} at week 40, when girls slightly outnumber boys.</p>
   <figure>
     <!--FIG_BOYS-->
     <figcaption>The pattern is the same whichever way the weeks are counted, up to week 40.</figcaption>
   </figure>
 
-  <h2>Motherhood after 30</h2>
+  <p class="num">4 of 10</p>
+  <h3>Motherhood after 30</h3>
+  <p class="made">From the births file. Columns: <code>data_year</code>, <code>maternal_age</code>, <code>live_birth_order_recode</code>.</p>
   <p>The same certificates record the mother's age. In 1975, {{a.u25_1975}} of babies had a mother under 25. In 2024, {{a.a30_2024}} had a mother of 30 or older.</p>
   <p>Births to teenagers peaked in {{a.teen_pky}} at {{a.teen_pk}} of all births. They are now {{a.teen_2024}}. The average first-time mother was {{a.first_1970}} years old in 1970 and {{a.first_2024}} in 2024.</p>
   <figure>
@@ -120,7 +167,9 @@ figcaption{font:13.5px/1.5 var(--sans);color:var(--dim);margin-top:12px;max-widt
     <figcaption>1968 is at the top and 2024 is at the bottom. The diagonal ridge in the early years is the baby boom: women born in the 1946–47 surge in births, one year older on each line.</figcaption>
   </figure>
 
-  <h2>Parents are older, and closer in age</h2>
+  <p class="num">5 of 10</p>
+  <h3>Parents are older, and closer in age</h3>
+  <p class="made">From the births file. Columns: <code>maternal_age</code>, <code>father_age</code>.</p>
   <p>In 1975 the most common pairing on a birth certificate was a mother of {{p.top0m}} and a father of {{p.top0f}}. In 2024 it was a mother of {{p.top1m}} and a father of {{p.top1f}}.</p>
   <p>Fathers were on average {{p.gap0}} years older than mothers in 1975 and {{p.gap1}} in 2024. The mother was the older parent in {{p.older0}} of births in 1975 and {{p.older1}} in 2024.</p>
   <figure>
@@ -129,35 +178,45 @@ figcaption{font:13.5px/1.5 var(--sans);color:var(--dim);margin-top:12px;max-widt
     <figcaption>Darker squares had more births. The white outline marks the most common pair. The sharp edges in the 1975 picture are the baby boom: parents born from 1946 on far outnumber those a year or two older.</figcaption>
   </figure>
 
-  <h2>Twins nearly doubled. Triplets soared, then fell.</h2>
+  <p class="num">6 of 10</p>
+  <h3>Twins nearly doubled. Triplets soared, then fell.</h3>
+  <p class="made">From the births file. Columns: <code>data_year</code>, <code>plurality_recode</code>.</p>
   <p>In 1971, {{t.t0}} of every 1,000 babies were twins. The rate climbed for four decades and peaked at {{t.tp}} in {{t.tpy}}. It was {{t.t1}} in 2024.</p>
   <p>Triplets and larger sets rose faster, from {{t.r0}} per 100,000 births in 1971 to {{t.rp}} in {{t.rpy}}. They have fallen {{t.drop}} since. NCHS attributes about a third of the rise in twins to older mothers, who have twins more often, and most of the rest to fertility treatment. It links the fall in triplets to guidance that reduced the number of embryos transferred during fertility treatment.</p>
   <figure>
     <!--FIG_TWINS-->
   </figure>
 
-  <h2>For mothers of 45 and older, one baby in five was a twin</h2>
+  <p class="num">7 of 10</p>
+  <h3>For mothers of 45 and older, one baby in five was a twin</h3>
+  <p class="made">From the births file. Columns: <code>plurality_recode</code>, <code>maternal_age</code>.</p>
   <p>Twins have always been a little more common for older mothers. For mothers of 45 and older, about {{ta.e80}} of every 1,000 babies were twins in the 1980s. In {{ta.pky}} it was {{ta.pk}}, more than one baby in five. In 2024 it was {{ta.now}}.</p>
   <p>These are few births, about {{ta.n45_0}} babies in 1980 and {{ta.n45_1}} in 2024. For mothers of 40 to 44 the rate peaked at {{ta.e40}} in {{ta.e40y}}. The timing matches the spread of fertility treatment, which NCHS names as the main cause of the rise in twins.</p>
   <figure>
     <!--FIG_TWAGE-->
   </figure>
 
-  <h2>Newborns weigh four ounces less than in the 1980s</h2>
+  <p class="num">8 of 10</p>
+  <h3>Newborns weigh four ounces less than in the 1980s</h3>
+  <p class="made">From the births file. Columns: <code>data_year</code>, <code>birthweight_grams</code>, <code>gestational_age_weeks</code>.</p>
   <p>The average baby weighed {{b.pk}} grams ({{b.pklb}}) in {{b.pky}} and {{b.now}} grams ({{b.nowlb}}) in 2024. Twins are not the reason. Single babies show the same drop, from {{b.s_pk}} grams to {{b.s_now}}.</p>
   <p>Timing explains much of it. A single baby born in week 39 weighed {{b.w39_85}} grams in 1985 and {{b.w39_24}} in 2024. But more babies are now born before week 40, and babies born earlier weigh less.</p>
   <figure>
     <!--FIG_WEIGHT-->
   </figure>
 
-  <h2>The smallest babies now survive</h2>
+  <p class="num">9 of 10</p>
+  <h3>The smallest babies now survive</h3>
+  <p class="made">From the file of births linked to infant deaths. Columns: <code>infant_death</code>, <code>birthweight_grams</code>.</p>
   <p>A birth certificate can be matched to a death certificate when a baby dies before the first birthday. In {{s.y0}}, {{s.s0}} of babies born at 500 to 749 grams, about a pound and a half, lived to age one. In {{s.y1}}, {{s.s1}} did. For babies of 750 to 999 grams, survival rose from {{s.m0}} to {{s.m1}}.</p>
   <p>Across all babies, deaths in the first year fell from {{s.imr0}} per 1,000 births to {{s.imr1}}.</p>
   <figure>
     <!--FIG_SURV-->
   </figure>
 
-  <h2>The edge of survival moved</h2>
+  <p class="num">10 of 10</p>
+  <h3>The edge of survival moved</h3>
+  <p class="made">From the file of births linked to infant deaths. Columns: <code>infant_death</code>, <code>birthweight_grams</code>, and the week of pregnancy.</p>
   <p>The last chart splits the same babies by week of pregnancy as well as weight. In {{g.then}}, a baby born at 24 weeks weighing 500 to 749 grams had a {{g.a24}} chance of reaching a first birthday. In {{g.now}} the chance was {{g.b24}}.</p>
   <p>At 26 weeks and 750 to 999 grams, survival went from {{g.a26}} to {{g.b26}}. At 28 weeks and 1,000 to 1,249 grams, it went from {{g.a28}} to {{g.b28}}.</p>
   <figure>
@@ -166,14 +225,37 @@ figcaption{font:13.5px/1.5 var(--sans);color:var(--dim);margin-top:12px;max-widt
     <figcaption>Each row is a 250-gram band of weight at birth. Only common pairings of weight and week are shown.</figcaption>
   </figure>
 
-  <h2>About the data</h2>
+  <h2>More the dataset can answer</h2>
+  <p>The ten charts use about a dozen of the columns. The same files can answer many other questions. These are some I have not charted yet.</p>
+  <p class="sub">From the births file</p>
+  <ul class="q">
+    <li>What happened to births nine months after the first COVID lockdowns?</li>
+    <li>How old are fathers, and how has that changed since 1970?</li>
+    <li>How many babies are born at home or with a midwife, and what changed in 2020?</li>
+    <li>Who pays for births: Medicaid, private insurance or the family?</li>
+    <li>How common are births to mothers over 45, or under 15?</li>
+    <li>When did each generation of women have their children? The year of birth minus the mother's age gives the year she was born.</li>
+    <li>How have smoking in pregnancy, diabetes in pregnancy and weight before pregnancy changed?</li>
+  </ul>
+  <p class="sub">From the file of births linked to infant deaths</p>
+  <ul class="q">
+    <li>What do babies die of in the first year, and how has that changed since 1983?</li>
+    <li>How large are the gaps in infant deaths between groups of mothers, and are they closing?</li>
+  </ul>
+  <p class="sub">From the fetal death file and the twin sets</p>
+  <ul class="q">
+    <li>At which week of pregnancy do stillbirths happen?</li>
+    <li>How different are two twins' weights at birth, and how often does only one survive?</li>
+  </ul>
+
+  <h2>Notes on the charts</h2>
   <div class="notes">
-    <p>Every number here comes from U.S. birth certificates. The National Center for Health Statistics (NCHS) releases them as one file per year, and the file format has changed many times. I combined 57 years of files into one dataset with the same columns throughout, checked it against the totals NCHS publishes, and released it as the U.S. Harmonized Vital Statistics Microdata.</p>
     <p>Weeks of pregnancy are counted from the last menstrual period, the only measure recorded in all 56 years. Since 2014 NCHS prefers the obstetric estimate, which is the clinician's best estimate. By that measure, {{w.oe}} of 2024 births fall in week 39 and {{w.oe_late}} at week 41 or later, against {{w.w39_2024}} and {{w.late_2024}} by the older measure. Before 1981 about a third of birth records have no length of pregnancy (41% in 1969, 21% in 1980), and the first chart shows shares among the records that do.</p>
     <p>Before 1985 the public files hold a 50% sample of births for some or all states. Those years are weighted to the births they stand for. The survival charts follow babies born alive to U.S. residents. No matched files exist for 1992 to 1994.</p>
     <p>The calendar uses 1969 to 1988 because those are the only years with the exact day of birth in the public files. A normal day means the middle value of the same weekday in the four weeks before and after. With 20 years of data, a gap of 1 or 2% on a single day can be chance. The survival grid counts weeks from the last menstrual period in both periods and leaves out rare pairings of weight and week, many of which are recording errors.</p>
     <p>The charts show what happened, not why. The explanations given for the week 39 shift, the rise in twins and the fall in triplets come from NCHS Data Briefs 80, 155 and 512, and from Clark and colleagues in the American Journal of Obstetrics and Gynecology, 2010.</p>
   </div>
+  <h2>Get the dataset</h2>
   <div class="data">
     <p><a href="https://doi.org/10.5281/zenodo.20326150">The dataset on Zenodo</a><br>U.S. Harmonized Vital Statistics Microdata, free to download (CC BY 4.0)</p>
     <p><a href="https://github.com/yoelplutchok/vital-statistics-harmonization">The dataset's code on GitHub</a><br>How the 57 yearly files were combined and checked</p>
